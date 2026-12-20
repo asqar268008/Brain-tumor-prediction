@@ -1,0 +1,28 @@
+[project]
+name = "brain-tumor-prediction"
+version = "3.0.0"
+description = "FastAPI and PyTorch brain MRI inference with PostgreSQL-backed accounts."
+readme = "README.md"
+authors = [
+    { name = "asqar268008", email = "mdasqar007@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "alembic>=1.15.2",
+    "fastapi>=0.168.3",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.2.6",
+    "python-dotenv>=1.0.1",
+    "python-multipart>=0.0.37",
+    "sqlalchemy>=2.0.40",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+brain-tumor-prediction = "brain_tumor_prediction.main:run"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"

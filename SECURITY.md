@@ -2,20 +2,27 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the latest release on the `main` branch receives security updates.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| 3.0.x   | Yes       |
+| < 3.0   | No        |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a security vulnerability in NeuroScan AI, please do **not** open a public GitHub issue with exploit details.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Instead, report it privately via GitHub Security Advisories or email the maintainer listed in `pyproject.toml`. Include:
+- A concise description of the issue and potential impact.
+- Steps to reproduce or a proof of concept.
+- Any affected endpoint, file path, or configuration setting.
+
+You can expect an initial acknowledgment within 3 business days and a status update once the report has been triaged.
+
+## Deployment Security Checklist
+
+- Serve the application strictly over HTTPS with `SESSION_COOKIE_SECURE=true`.
+- Enable `TRUST_PROXY_HEADERS=true` **only** when running behind a trusted reverse proxy that overwrites `X-Forwarded-For`, `X-Forwarded-Proto`, and `X-Forwarded-Host`.
+- Configure database and SMTP credentials via secrets or environment variables, never in source control.
+- For multi-worker deployments, enforce rate limiting at the reverse proxy or with a shared store (in addition to the built-in in-memory limiter).
